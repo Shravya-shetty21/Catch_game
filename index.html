@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch The Box Game</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0f172a,#1e293b);
+      overflow:hidden;
+      color:white;
+    }
+
+    .container{
+      text-align:center;
+      width:90%;
+      max-width:700px;
+    }
+
+    h1{
+      font-size:50px;
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    p{
+      margin-bottom:20px;
+      font-size:18px;
+    }
+
+    .stats{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:20px;
+      background:#111827;
+      padding:15px;
+      border-radius:10px;
+    }
+
+    .game-area{
+      width:100%;
+      height:400px;
+      background:#111827;
+      border-radius:15px;
+      position:relative;
+      overflow:hidden;
+      border:3px solid #38bdf8;
+    }
+
+    .box{
+      width:70px;
+      height:70px;
+      background:#38bdf8;
+      position:absolute;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.2s;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:30px;
+      user-select:none;
+    }
+
+    .box:hover{
+      transform:scale(1.1);
+      background:#ffffff;
+      color:black;
+    }
+
+    .controls{
+      margin-top:20px;
+    }
+
+    button{
+      padding:12px 25px;
+      border:none;
+      border-radius:8px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      background:#38bdf8;
+      transition:0.3s;
+    }
+
+    button:hover{
+      background:white;
+      transform:scale(1.05);
+    }
+
+    .message{
+      margin-top:20px;
+      font-size:24px;
+      color:#22c55e;
+      font-weight:bold;
+    }
+
+    @media(max-width:600px){
+      h1{
+        font-size:35px;
+      }
+
+      .game-area{
+        height:350px;
+      }
+
+      .box{
+        width:60px;
+        height:60px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Catch The Box</h1>
+
+    <p>
+      Click the moving box as many times as possible before time ends.
+    </p>
+
+    <div class="stats">
+      <h2>Score: <span id="score">0</span></h2>
+      <h2>Time: <span id="time">20</span>s</h2>
+    </div>
+
+    <div class="game-area" id="gameArea">
+      <div class="box" id="box">🎯</div>
+    </div>
+
+    <div class="controls">
+      <button onclick="startGame()">Start Game</button>
+    </div>
+
+    <div class="message" id="message"></div>
+
+  </div>
+
+  <script>
+
+    const box = document.getElementById('box');
+    const gameArea = document.getElementById('gameArea');
+    const scoreText = document.getElementById('score');
+    const timeText = document.getElementById('time');
+    const message = document.getElementById('message');
+
+    let score = 0;
+    let timeLeft = 20;
+    let gameRunning = false;
+    let timer;
+
+    function moveBox(){
+
+      const areaWidth = gameArea.clientWidth - 70;
+      const areaHeight = gameArea.clientHeight - 70;
+
+      const randomX = Math.floor(Math.random() * areaWidth);
+      const randomY = Math.floor(Math.random() * areaHeight);
+
+      box.style.left = randomX + 'px';
+      box.style.top = randomY + 'px';
+    }
+
+    box.addEventListener('click', () => {
+
+      if(!gameRunning) return;
+
+      score++;
+      scoreText.innerText = score;
+
+      moveBox();
+
+    });
+
+    function startGame(){
+
+      score = 0;
+      timeLeft = 20;
+      gameRunning = true;
+
+      scoreText.innerText = score;
+      timeText.innerText = timeLeft;
+      message.innerText = '';
+
+      moveBox();
+
+      clearInterval(timer);
+
+      timer = setInterval(() => {
+
+        timeLeft--;
+        timeText.innerText = timeLeft;
+
+        moveBox();
+
+        if(timeLeft <= 0){
+
+          clearInterval(timer);
+          gameRunning = false;
+
+          message.innerText = `Game Over! Your Score: ${score}`;
+
+        }
+
+      }, 1000);
+
+    }
+
+  </script>
+
+</body>
+</html>
